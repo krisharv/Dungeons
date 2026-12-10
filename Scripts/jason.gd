@@ -1,9 +1,7 @@
 extends CharacterBody2D
 
 @export var speed = 250
-@export var accel = 600
-@export var friction = 800
-
+@onready var sfx = $AudioStreamPlayer2D
 @onready var spr = $AnimatedSprite2D
 var look = "down"
 var moving = false
@@ -14,8 +12,6 @@ func _ready():
 
 func _physics_process(delta):
 	if attacking:
-		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
-		move_and_slide()
 		return
 
 	if Input.is_action_just_pressed("attack"):
@@ -26,7 +22,7 @@ func _physics_process(delta):
 
 	if inp.length() > 0:
 		moving = true
-		velocity = velocity.move_toward(inp * speed, accel * delta)
+		velocity = inp * speed
 
 		if abs(inp.x) >= abs(inp.y):
 			look = "side"
@@ -40,13 +36,14 @@ func _physics_process(delta):
 			look = "up"
 	else:
 		moving = false
-		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
+		velocity = Vector2.ZERO
 
 	move_and_slide()
 	do_anim()
 
 func attack():
 	attacking = true
+	sfx.play()
 	spr.play("attack_" + look)
 
 func _on_anim_done():
