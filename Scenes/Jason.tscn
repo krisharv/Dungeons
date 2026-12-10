@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c42smkucvoekj"]
 
+[ext_resource type="Script" uid="uid://cutotos18gvpa" path="res://Scripts/jason.gd" id="1_iq1r1"]
 [ext_resource type="Texture2D" uid="uid://c5ppu66uwkfnx" path="res://Assests/Player/Player.png" id="1_uxua1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iq1r1"]
@@ -209,7 +210,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8yxs0")
 }],
-"loop": true,
+"loop": false,
 "name": &"attack_down",
 "speed": 10.0
 }, {
@@ -226,7 +227,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_n3qq4")
 }],
-"loop": true,
+"loop": false,
 "name": &"attack_side",
 "speed": 10.0
 }, {
@@ -243,7 +244,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fplxe")
 }],
-"loop": true,
+"loop": false,
 "name": &"attack_up",
 "speed": 5.0
 }, {
@@ -390,12 +391,13 @@ animations = [{
 radius = 5.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1891424812]
+scale = Vector2(4, 4)
+script = ExtResource("1_iq1r1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1363572553]
 sprite_frames = SubResource("SpriteFrames_6m45q")
-animation = &"idle_down"
+animation = &"run_side"
 autoplay = "idle_down"
-frame_progress = 0.29414797
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=712789395]
 position = Vector2(0, 2)
