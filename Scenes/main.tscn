@@ -5,4 +5,4 @@
 [node name="main" type="Node2D" unique_id=2110736393]
 
 [node name="CharacterBody2D" parent="." unique_id=1891424812 instance=ExtResource("1_jjgbg")]
-position = Vector2(552, 281)
+position = Vector2(170, 136)
